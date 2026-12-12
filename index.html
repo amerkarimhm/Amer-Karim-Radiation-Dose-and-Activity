@@ -38,6 +38,7 @@
     padding:9px 12px; width:110px; direction:ltr; text-align:left;
   }
   input[type=number]:focus { outline:2px solid rgba(106,90,168,.35); outline-offset:1px; }
+  input.wide { width:172px; }
   .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
   .field { display:flex; align-items:center; gap:7px; font-size:14px; }
   .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
@@ -66,8 +67,8 @@
     <p class="formula ltr">A = λN , λ = ln2 / t½</p>
     <p class="hint">عدد الأنوية وعمر النصف بالثواني. النشاط بالبيكريل، أي تحلل في الثانية.</p>
     <div class="row">
-      <span class="field"><label for="nuc">عدد الأنوية</label><input type="number" id="nuc" value="1000000000000000" step="1000000000000"></span>
-      <span class="field"><label for="half">عمر النصف (s)</label><input type="number" id="half" value="180838800000" step="1000"></span>
+      <span class="field"><label for="nuc">عدد الأنوية</label><input type="number" class="wide" id="nuc" value="1000000000000000" step="1000000000000"></span>
+      <span class="field"><label for="half">عمر النصف (s)</label><input type="number" class="wide" id="half" value="180838800000" step="1000"></span>
     </div>
     <div class="out four">
       <div class="cell"><div class="k">النشاط (Bq)</div><div class="v" id="actOut">-</div></div>
@@ -119,7 +120,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212c"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
