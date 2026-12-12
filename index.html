@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · النشاط الإشعاعي والجرعة</title>
+<meta name="description" content="النشاط الإشعاعي والجرعة: النشاط من عدد الأنوية وعمر النصف، والنشاط الباقي بعد زمن، والجرعة الممتصة والمكافئة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3e4442; --dim:#7e8785; --violet:#6a5aa8; --olive:#7d8a3a; --line:rgba(160,170,165,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #e6e2f7 0%, rgba(230,226,247,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #eef2da 0%, rgba(238,242,218,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f7f6 0%, rgba(243,247,246,0) 65%),
+      linear-gradient(180deg, #fdfdff 0%, #f8f7fc 52%, #f8fbf6 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--violet); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(140,140,160,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--olive); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:110px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(106,90,168,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4d4c58; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--violet); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:92px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· النشاط والجرعة</span></h1>
+  <p class="sub">النشاط بيتحسب من عدد الأنوية وعمر النصف، والجرعة من الطاقة الممتصة في الكتلة، ومعامل الجودة بيحوّل الجرعة الممتصة لجرعة مكافئة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. النشاط من عدد الأنوية</h2>
+    <p class="formula ltr">A = λN , λ = ln2 / t½</p>
+    <p class="hint">عدد الأنوية وعمر النصف بالثواني. النشاط بالبيكريل، أي تحلل في الثانية.</p>
+    <div class="row">
+      <span class="field"><label for="nuc">عدد الأنوية</label><input type="number" id="nuc" value="1000000000000000" step="1000000000000"></span>
+      <span class="field"><label for="half">عمر النصف (s)</label><input type="number" id="half" value="180838800000" step="1000"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">النشاط (Bq)</div><div class="v" id="actOut">-</div></div>
+      <div class="cell"><div class="k">بالكيلوبيكريل (kBq)</div><div class="v" id="kbqOut">-</div></div>
+      <div class="cell"><div class="k">ثابت التحلل λ (1/s)</div><div class="v" id="lamOut">-</div></div>
+      <div class="cell"><div class="k">عمر النصف (s)</div><div class="v" id="halfOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. النشاط بعد زمن</h2>
+    <p class="formula ltr">A(t) = A₀ e^(-λt)</p>
+    <p class="hint">النشاط الابتدائي، وعمر النصف بالثواني، والزمن اللي عدّى.</p>
+    <div class="row">
+      <span class="field"><label for="a0">A₀ (Bq)</label><input type="number" id="a0" value="1000" step="100"></span>
+      <span class="field"><label for="half2">عمر النصف (s)</label><input type="number" id="half2" value="5730" step="100"></span>
+      <span class="field"><label for="t2">الزمن (s)</label><input type="number" id="t2" value="5730" step="100"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">النشاط الباقي (Bq)</div><div class="v" id="leftOut">-</div></div>
+      <div class="cell"><div class="k">النسبة الباقية</div><div class="v" id="fracOut">-</div></div>
+      <div class="cell"><div class="k">عدد أنصاف العمر</div><div class="v" id="hlOut">-</div></div>
+      <div class="cell"><div class="k">اللي بطن (Bq)</div><div class="v" id="goneOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الجرعة الممتصة والمكافئة</h2>
+    <p class="formula ltr">D = E / m , H = D × Q</p>
+    <p class="hint">الطاقة بالجول والكتلة بالكيلوجرام. معامل الجودة 1 لأشعة جاما وبيتا و20 لجسيمات ألفا.</p>
+    <div class="row">
+      <span class="field"><label for="en">الطاقة (J)</label><input type="number" id="en" value="0.002" step="0.001"></span>
+      <span class="field"><label for="mass">الكتلة (kg)</label><input type="number" id="mass" value="0.5" step="0.1"></span>
+      <span class="field"><label for="q">معامل الجودة Q</label><input type="number" id="q" value="1" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الجرعة الممتصة (mGy)</div><div class="v" id="gyOut">-</div></div>
+      <div class="cell"><div class="k">الجرعة المكافئة (mSv)</div><div class="v" id="svOut">-</div></div>
+      <div class="cell"><div class="k">Q</div><div class="v" id="qOut">-</div></div>
+      <div class="cell"><div class="k">الكتلة (kg)</div><div class="v" id="massOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Dose.activity(Number($('nuc').value), Number($('half').value));
+      $('actOut').innerHTML = '<b>' + fmt(r.activityBq) + '</b>';
+      $('kbqOut').textContent = fmt(r.kBq);
+      $('lamOut').textContent = fmt(r.lambda);
+      $('halfOut').textContent = fmt(r.halfLife);
+      note('msg1', 'النشاط ' + iso(fmt(r.activityBq) + ' Bq') + '، أي ' + iso(fmt(r.kBq) + ' kBq') + '، وثابت التحلل ' + iso(fmt(r.lambda) + ' 1/s') + '.');
+    } catch (e) { clear(['actOut', 'kbqOut', 'lamOut', 'halfOut'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = Dose.afterTime(Number($('a0').value), Number($('half2').value), Number($('t2').value));
+      $('leftOut').innerHTML = '<b>' + fmt(r.activityBq) + '</b>';
+      $('fracOut').textContent = fmt(r.fractionLeft);
+      $('hlOut').textContent = fmt(r.halfLives);
+      $('goneOut').textContent = fmt(r.decayedPerSecond);
+      note('msg2', 'بعد ' + iso(fmt(r.halfLives) + ' نصف عمر') + ' يفضل ' + iso(fmt(r.activityBq) + ' Bq') + '، أي ' + iso(fmt(r.fractionLeft * 100) + '%') + ' من النشاط الأصلي.');
+    } catch (e) { clear(['leftOut', 'fracOut', 'hlOut', 'goneOut'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = Dose.dose(Number($('en').value), Number($('mass').value), Number($('q').value));
+      $('gyOut').innerHTML = '<b>' + fmt(r.milligray) + '</b>';
+      $('svOut').textContent = fmt(r.millisievert);
+      $('qOut').textContent = fmt(r.qualityFactor);
+      $('massOut').textContent = fmt(r.massKg);
+      note('msg3', 'الجرعة الممتصة ' + iso(fmt(r.milligray) + ' mGy') + '، وبمعامل جودة ' + iso(fmt(r.qualityFactor)) + ' تبقى الجرعة المكافئة ' + iso(fmt(r.millisievert) + ' mSv') + '.');
+    } catch (e) { clear(['gyOut', 'svOut', 'qOut', 'massOut'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['nuc', 'half', 'a0', 'half2', 't2', 'en', 'mass', 'q'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
