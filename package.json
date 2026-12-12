@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-radiation-dose-and-activity",
+  "version": "1.0.0",
+  "description": "Radiation dose in Arabic: the activity from a number of nuclei and a half-life, the activity left after a time, and the absorbed and equivalent dose",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "radioactivity", "activity", "radiation dose", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
